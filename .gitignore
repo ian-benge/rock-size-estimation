@@ -4,7 +4,11 @@
 /depth_m/
 /ECEN447_Mars_Rocks_RGBD_50*/
 /handoff_prompt.md
+/report_handoff.md
 /Rock_Size_Estimation_Proposal.md
 /Proposal.md
+.venv/
+__pycache__/
 *.asv
+*.pt
 *.zip

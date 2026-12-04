@@ -1,0 +1,40 @@
+{
+  "imageSize": [1920, 1080],
+  "minimumArea": 80,
+  "matchIoU": 0.50,
+  "significantCoverage": 0.20,
+  "smoothingSigma": 1,
+  "referenceFiles": ["reference_polygons.json", "confirmation_polygons.json"],
+  "candidate": "mask_rcnn",
+  "fixedMethods": [
+    {"id": "otsu", "name": "Otsu", "parameters": {
+      "method": "otsu", "channel": "gray", "polarity": "dark", "opening": 0, "closing": 0
+    }},
+    {"id": "gradient", "name": "Morphological gradient", "parameters": {
+      "method": "gradient", "radius": 1, "closing": 1
+    }},
+    {"id": "texture", "name": "Local variance", "parameters": {
+      "method": "texture", "window": 5, "opening": 1, "closing": 2
+    }},
+    {"id": "chroma_sobel", "name": "Chromatic Sobel", "parameters": {
+      "method": "chroma_sobel", "grayWeight": 0, "thresholdMultiplier": 1, "closing": 1
+    }},
+    {"id": "mask_rcnn", "name": "Mask R-CNN", "parameters": {
+      "method": "label_map", "folder": "outputs/maskrcnn-work/predictions"
+    }}
+  ],
+  "frames": [
+    {"id": "001", "split": "training", "crop": [300, 490, 640, 400]},
+    {"id": "025", "split": "training", "crop": [930, 550, 640, 400]},
+    {"id": "037", "split": "training", "crop": [930, 450, 640, 400]},
+    {"id": "040", "split": "training", "crop": [460, 410, 640, 400]},
+    {"id": "006", "split": "training", "crop": [700, 340, 640, 400]},
+    {"id": "048", "split": "training", "crop": [330, 400, 640, 400]},
+    {"id": "013", "split": "calibration", "crop": [690, 430, 640, 400]},
+    {"id": "023", "split": "calibration", "crop": [200, 380, 640, 400]},
+    {"id": "005", "split": "evaluation", "crop": [770, 550, 640, 400]},
+    {"id": "018", "split": "evaluation", "crop": [820, 440, 640, 400]},
+    {"id": "033", "split": "evaluation", "crop": [850, 500, 640, 400]},
+    {"id": "043", "split": "evaluation", "crop": [1130, 480, 640, 400]}
+  ]
+}

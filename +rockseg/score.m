@@ -26,11 +26,17 @@ end
 matchedRef = pairs(:, 1);
 matchedPrediction = pairs(:, 2);
 matchedIoU = zeros(0, 1);
+referenceCoverage = zeros(0, 1);
+maskPrecision = zeros(0, 1);
 if ~isempty(pairs)
-    matchedIoU = ious(sub2ind(size(ious), matchedRef, matchedPrediction));
+    indices = sub2ind(size(ious), matchedRef, matchedPrediction);
+    overlap = intersections(indices);
+    matchedIoU = ious(indices);
+    referenceCoverage = overlap ./ referenceAreas(matchedRef);
+    maskPrecision = overlap ./ reshape(predictionAreas(matchedPrediction), [], 1);
 end
-matches = table(matchedRef, matchedPrediction, matchedIoU, ...
-    VariableNames=["ReferenceId", "PredictionId", "IoU"]);
+matches = table(matchedRef, matchedPrediction, matchedIoU, referenceCoverage, maskPrecision, ...
+    VariableNames=["ReferenceId", "PredictionId", "IoU", "ReferenceCoverage", "MaskPrecision"]);
 
 significant = intersections ./ max(referenceAreas, 1) >= significantCoverage;
 splitReferences = sum(significant, 2) > 1;
@@ -61,5 +67,7 @@ stats = struct( ...
     "TouchingGroups", numel(groups), ...
     "SeparatedGroups", separated, ...
     "IsolatedSplits", nnz(splitReferences & reference.touchingGroup == 0), ...
+    "NearComplete", nnz(referenceCoverage >= 0.85 & maskPrecision >= 0.80), ...
+    "CoverageSum", sum(referenceCoverage), ...
     "IoUSum", sum(matchedIoU));
 end
